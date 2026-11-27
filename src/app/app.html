@@ -3,16 +3,36 @@
     <!-- Renderiza o valor da função title() que é "Taskflow" -->
     <h1>{{ title() }}</h1>
     <p>Organize suas tarefas. Simplifique sua rotina.</p>
-    
+
     <!-- Botão modifica o valor da função changeTitle() que altera o valor da função title() para "Taskflow | Minhas Tarefas" -->
-    <button (click)="changeTitle()"> 
-      Mostrar Minhas Tarefas
-    </button>
+    <button (click)="changeTitle()">Mostrar Minhas Tarefas</button>
   </header>
 
   <section>
     <h2>Bem-vindo ao TaskFlow!</h2>
     <p>Seu espaço de organização e produtividade.</p>
+
+    <!-- Area de Tarefas -->
+    <section>
+      <h2>Minhas tarefas</h2>
+
+      <div>
+        <input
+          type="text"
+          placeholder="Digite uma nova tarefa..."
+          [value]="newTask()"
+          (input)="newTask.set($any($event.target).value)"
+        />
+
+        <button (click)="addTask()">Adicionar tarefa</button>
+      </div>
+
+      <ul>
+        @for (task of tasks(); track $index) {
+          <li>{{ task }}</li>
+        }
+      </ul>
+    </section>
   </section>
 </main>
 
