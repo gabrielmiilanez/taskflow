@@ -38,7 +38,7 @@
               (change)="toggleTaskCompletion($index)"
             />
             <!-- Exibe a tarefa -->
-            <span>{{ task.title }}</span>
+            <span [class.completed]="task.completed">{{ task.title }}</span>
             <!-- Botão para remover a tarefa -->
             <button (click)="removeTask($index)">Remover</button>
           </li>

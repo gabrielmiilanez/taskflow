@@ -22,3 +22,9 @@ p {
   color: #a3a3a3;
   font-size: 16px;
 }
+
+.completed {
+  text-decoration: line-through;
+  color: #737373;
+  opacity: 0.7;
+}
