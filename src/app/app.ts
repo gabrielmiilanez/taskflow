@@ -26,6 +26,7 @@ export class App {
   // definindo valor de nova tarefa como uma string vazia
   protected readonly newTask = signal('');
 
+  //função para adicionar uma nova tarefa ao array de tarefas
   protected addTask(): void {
     const task = this.newTask().trim();
 
@@ -33,5 +34,10 @@ export class App {
 
     this.tasks.update((currentTasks) => [...currentTasks, task]);
     this.newTask.set('');
+  }
+
+  // função para remover uma tarefa do array de tarefas
+  protected removeTask(index: number): void {
+    this.tasks.update((currentTasks) => currentTasks.filter((_, i) => i !== index));
   }
 }

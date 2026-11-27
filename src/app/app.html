@@ -17,6 +17,7 @@
       <h2>Minhas tarefas</h2>
 
       <div>
+        <!-- Input para digitar a nova tarefa -->
         <input
           type="text"
           placeholder="Digite uma nova tarefa..."
@@ -27,9 +28,15 @@
         <button (click)="addTask()">Adicionar tarefa</button>
       </div>
 
+      <!-- Lista de tarefas -->
       <ul>
         @for (task of tasks(); track $index) {
-          <li>{{ task }}</li>
+          <li>
+            <!-- Exibe a tarefa -->
+            {{ task }}
+            <!-- Botão para remover a tarefa -->
+            <button (click)="removeTask($index)">Remover</button>
+          </li>
         }
       </ul>
     </section>
