@@ -13,9 +13,9 @@ export class App {
 
   // definindo valor de tarefas como um array de strings
   protected readonly tasks = signal([
-    'Estudar Angular',
-    'Aprender TypeScript',
-    'Criar meu primeiro projeto',
+    { title: 'Estudar Angular', completed: false },
+    { title: 'Fazer exercícios de TypeScript', completed: false },
+    { title: 'Ler documentação do Angular', completed: false },
   ]);
 
   // função que altera o valor do titulo da aplicação para "Taskflow | Minhas Tarefas"
@@ -32,12 +32,18 @@ export class App {
 
     if (!task) return;
 
-    this.tasks.update((currentTasks) => [...currentTasks, task]);
+    this.tasks.update((currentTasks) => [...currentTasks, { title: task, completed: false }]);
     this.newTask.set('');
   }
 
   // função para remover uma tarefa do array de tarefas
   protected removeTask(index: number): void {
     this.tasks.update((currentTasks) => currentTasks.filter((_, i) => i !== index));
+  }
+
+  protected toggleTaskCompletion(index: number): void {
+    this.tasks.update((currentTasks) =>
+      currentTasks.map((task, i) => (i === index ? { ...task, completed: !task.completed } : task)),
+    );
   }
 }
