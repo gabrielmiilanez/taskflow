@@ -8,5 +8,9 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('taskflow');
+  protected readonly title = signal('Taskflow');
+  
+  protected changeTitle(): void {
+    this.title.set('Taskflow | Minhas Tarefas');
+  }
 }

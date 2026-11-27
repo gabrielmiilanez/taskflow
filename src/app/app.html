@@ -1,7 +1,13 @@
 <main>
   <header>
-    <h1>TaskFlow</h1>
+    <!-- Renderiza o valor da função title() que é "Taskflow" -->
+    <h1>{{ title() }}</h1>
     <p>Organize suas tarefas. Simplifique sua rotina.</p>
+    
+    <!-- Botão modifica o valor da função changeTitle() que altera o valor da função title() para "Taskflow | Minhas Tarefas" -->
+    <button (click)="changeTitle()"> 
+      Mostrar Minhas Tarefas
+    </button>
   </header>
 
   <section>
