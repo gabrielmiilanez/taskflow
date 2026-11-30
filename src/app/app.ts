@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, afterNextRender, effect, inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   imports: [RouterOutlet],
@@ -8,6 +9,42 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
+
+  constructor() {
+
+    // verificando se o código está sendo executado no navegador ou no servidor
+    afterNextRender(() => {
+      // se não estiver no navegador, retorna
+      if (!isPlatformBrowser(this.platformId)) return;
+
+      // carregando tarefas armazenadas no localStorage
+      const savedTasks = localStorage.getItem('taskflow-tasks');
+
+      // se houver tarefas armazenadas, tenta parsear o JSON e setar no sinal de tarefas
+      if (savedTasks) {
+        try {
+          this.tasks.set(JSON.parse(savedTasks));
+        } catch (error) {
+          console.error('Erro ao carregar tarefas armazenadas:', error);
+        }
+      }
+      
+      // sinalizando que o armazenamento está pronto
+      this.storageReady.set(true);
+    });
+
+    // efeito que salva as tarefas no localStorage sempre que o sinal de tarefas é atualizado
+    effect(() => {
+      // se o armazenamento não estiver pronto, retorna
+      if (!this.storageReady()) return;
+      //  se não estiver no navegador, retorna
+      if (!isPlatformBrowser(this.platformId)) return;
+
+      // salvando tarefas no localStorage
+      localStorage.setItem('taskflow-tasks', JSON.stringify(this.tasks()));
+    });
+  }
+
   // definindo valor de titulo da aplicação como "Taskflow" e definindo valor de tarefas como um array de strings
   protected readonly title = signal('Taskflow');
 
@@ -73,4 +110,13 @@ export class App {
   protected readonly pendingTasks = computed(() => this.tasks().filter((task) => !task.completed).length);
   // total de tarefas concluídas
   protected readonly completedTasks = computed(() => this.tasks().filter((task) => task.completed).length);
+
+  // injetando o valor da plataforma (navegador ou servidor) usando o token PLATFORM_ID
+  protected readonly platformId = inject(PLATFORM_ID);
+
+  // sinal para indicar se o armazenamento está pronto
+  private readonly storageReady = signal(false);
+
+
+
 }
