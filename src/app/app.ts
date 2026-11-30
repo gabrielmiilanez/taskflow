@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -41,9 +41,29 @@ export class App {
     this.tasks.update((currentTasks) => currentTasks.filter((_, i) => i !== index));
   }
 
+  // função para alternar o estado de conclusão de uma tarefa no array de tarefas
   protected toggleTaskCompletion(index: number): void {
     this.tasks.update((currentTasks) =>
       currentTasks.map((task, i) => (i === index ? { ...task, completed: !task.completed } : task)),
     );
   }
+
+  // definindo valor de filtro como "all"
+  protected readonly filter = signal('all');
+
+  // função para alterar o valor do filtro
+  protected readonly filteredTasks = computed(() => {
+    const filterValue = this.filter();
+
+    // filtrando as tarefas com base no valor do filtro
+    return this.tasks().filter((task) => {
+      if (filterValue === 'pending') {
+        return !task.completed;
+      }
+      if (filterValue === 'completed') {
+        return task.completed;
+      }
+      return true;
+    });
+  });
 }

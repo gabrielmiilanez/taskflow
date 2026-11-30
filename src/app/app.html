@@ -29,8 +29,15 @@
       </div>
 
       <!-- Lista de tarefas -->
+
+      <div class="filters">
+        <button (click)="filter.set('all')" [class.active]="filter() === 'all'">Todas</button>
+        <button (click)="filter.set('pending')" [class.active]="filter() === 'pending'">Pendentes</button>
+        <button (click)="filter.set('completed')" [class.active]="filter() === 'completed'">Concluídas</button>
+      </div>
+
       <ul>
-        @for (task of tasks(); track $index) {
+        @for (task of filteredTasks(); track $index) {
           <li>
             <input
               type="checkbox"
