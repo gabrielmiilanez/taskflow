@@ -1,9 +1,10 @@
 import { Component, computed, signal, afterNextRender, effect, inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { TaskItem } from './components/task-item/task-item';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, TaskItem],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

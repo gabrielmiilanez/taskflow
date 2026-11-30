@@ -83,12 +83,6 @@ p {
   margin-top: 16px;
 }
 
-.completed {
-  text-decoration: line-through;
-  color: #737373;
-  opacity: 0.7;
-}
-
 input[type="text"] {
   padding: 12px;
   border: 1px solid #404040;
@@ -119,22 +113,6 @@ button:hover {
 ul {
   list-style: none;
   padding: 0;
-}
-
-li {
-  display: flex;
-  align-items: center;
-  /* justify-content: space-between; */
-  margin:12px 0 12px 0;
-  gap: 12px;
-  padding: 14px;
-  border-bottom: 1px solid #404040;
-  border-radius: 6px;
-  /* background-color: #202020; */
-}
-
-li span {
-  flex: 1;
 }
 
 

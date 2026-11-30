@@ -70,27 +70,20 @@
 
       <!-- tarefas filtradas -->
       @if (filteredTasks().length > 0) {
-      <ul>
-
-        @for (task of filteredTasks(); track $index) {
-          <li>
-            <input
-              type="checkbox"
-              [checked]="task.completed"
-              (change)="toggleTaskCompletion($index)"
-            />
-            <!-- Exibe a tarefa -->
-            <span [class.completed]="task.completed">{{ task.title }}</span>
-            <!-- Botão para remover a tarefa -->
-            <button (click)="removeTask($index)">Remover</button>
-          </li>
-        }
-      </ul>
-      } @else if (tasks().length === 0) {
-        <p class="empty-state">Nenhuma tarefa encontrada. Que tal começar?</p>
-      } @else {
-        <p class="empty-state">Nenhuma tarefa encontrada para o filtro selecionado.</p>
-      }
+  <div class="task-list">
+    @for (task of filteredTasks(); track $index) {
+      <app-task-item
+        [task]="task"
+        (toggle)="toggleTaskCompletion($index)"
+        (remove)="removeTask($index)"
+      />
+    }
+  </div>
+} @else if (tasks().length === 0) {
+  <p class="empty-state">Nenhuma tarefa encontrada. Que tal começar?</p>
+} @else {
+  <p class="empty-state">Nenhuma tarefa encontrada para o filtro selecionado.</p>
+}
     </section>
   </section>
 </main>

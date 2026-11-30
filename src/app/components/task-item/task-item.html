@@ -1,0 +1,13 @@
+<div class="task-row">
+  <input
+    type="checkbox"
+    [checked]="task().completed"
+    (change)="toggle.emit()"
+  />
+
+  <span [class.completed]="task().completed">
+    {{ task().title }}
+  </span>
+
+  <button (click)="remove.emit()">Excluir</button>
+</div>
