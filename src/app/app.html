@@ -69,7 +69,9 @@
       </div>
 
       <!-- tarefas filtradas -->
+      @if (filteredTasks().length > 0) {
       <ul>
+
         @for (task of filteredTasks(); track $index) {
           <li>
             <input
@@ -84,6 +86,11 @@
           </li>
         }
       </ul>
+      } @else if (tasks().length === 0) {
+        <p class="empty-state">Nenhuma tarefa encontrada. Que tal começar?</p>
+      } @else {
+        <p class="empty-state">Nenhuma tarefa encontrada para o filtro selecionado.</p>
+      }
     </section>
   </section>
 </main>

@@ -72,6 +72,17 @@ p {
   transition: width 0.3s ease;
 }
 
+.empty-state {
+  padding: 32px 20px;
+  border: 1px dashed #404040;
+  border-radius: 6px;
+  background-color: #202020;
+  text-align: center;
+  color: #a3a3a3;
+  font-size: 18px;
+  margin-top: 16px;
+}
+
 .completed {
   text-decoration: line-through;
   color: #737373;
