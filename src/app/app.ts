@@ -48,7 +48,7 @@ export class App {
     );
   }
 
-  // definindo valor de filtro como "all"
+  // valor de filtro como "all"
   protected readonly filter = signal('all');
 
   // função para alterar o valor do filtro
@@ -66,4 +66,11 @@ export class App {
       return true;
     });
   });
+
+  // total de tarefas como o tamanho do array de tarefas
+  protected readonly totalTasks = computed(() => this.tasks().length);
+  // total de tarefas pendentes 
+  protected readonly pendingTasks = computed(() => this.tasks().filter((task) => !task.completed).length);
+  // total de tarefas concluídas
+  protected readonly completedTasks = computed(() => this.tasks().filter((task) => task.completed).length);
 }

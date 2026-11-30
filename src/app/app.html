@@ -12,6 +12,22 @@
     <h2>Bem-vindo ao TaskFlow!</h2>
     <p>Seu espaço de organização e produtividade.</p>
 
+    <!-- Estatísticas das tarefas -->
+    <div class="task-summary">
+      <div class="summary-card">
+        <span>Total de Tarefas:</span>
+        <strong>{{ totalTasks() }}</strong>
+      </div>
+      <div class="summary-card">
+        <span>Tarefas Pendentes:</span>
+        <strong>{{ pendingTasks() }}</strong>
+      </div>
+      <div class="summary-card">
+        <span>Tarefas Concluídas:</span>
+        <strong>{{ completedTasks() }}</strong>
+      </div>
+    </div>
+
     <!-- Area de Tarefas -->
     <section>
       <h2>Minhas tarefas</h2>
@@ -30,12 +46,14 @@
 
       <!-- Lista de tarefas -->
 
+      <!-- botões de filtros de tarefas -->
       <div class="filters">
         <button (click)="filter.set('all')" [class.active]="filter() === 'all'">Todas</button>
         <button (click)="filter.set('pending')" [class.active]="filter() === 'pending'">Pendentes</button>
         <button (click)="filter.set('completed')" [class.active]="filter() === 'completed'">Concluídas</button>
       </div>
 
+      <!-- tarefas filtradas -->
       <ul>
         @for (task of filteredTasks(); track $index) {
           <li>
