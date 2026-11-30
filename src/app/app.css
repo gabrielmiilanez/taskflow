@@ -41,6 +41,37 @@ p {
   background-color: #202020;
 }
 
+.progress-section{
+  margin: 24px 0;
+}
+
+.progress-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #a3a3a3;
+}
+
+.progress-header strong{
+  color: #e53935;
+}
+
+.progress-track{
+  height: 12px;
+  width: 100%;
+  background-color: #333;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill{
+  height: 100%;
+  background-color: #e53935;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
 .completed {
   text-decoration: line-through;
   color: #737373;

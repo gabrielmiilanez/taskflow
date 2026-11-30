@@ -28,6 +28,17 @@
       </div>
     </div>
 
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Progresso:</span>
+        <strong>{{ progressPercentage().toFixed(2) }}%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progressPercentage()"></div>
+      </div>
+    </div>
+
     <!-- Area de Tarefas -->
     <section>
       <h2>Minhas tarefas</h2>
@@ -49,8 +60,12 @@
       <!-- botões de filtros de tarefas -->
       <div class="filters">
         <button (click)="filter.set('all')" [class.active]="filter() === 'all'">Todas</button>
-        <button (click)="filter.set('pending')" [class.active]="filter() === 'pending'">Pendentes</button>
-        <button (click)="filter.set('completed')" [class.active]="filter() === 'completed'">Concluídas</button>
+        <button (click)="filter.set('pending')" [class.active]="filter() === 'pending'">
+          Pendentes
+        </button>
+        <button (click)="filter.set('completed')" [class.active]="filter() === 'completed'">
+          Concluídas
+        </button>
       </div>
 
       <!-- tarefas filtradas -->

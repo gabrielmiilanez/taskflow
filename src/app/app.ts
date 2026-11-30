@@ -117,6 +117,13 @@ export class App {
   // sinal para indicar se o armazenamento está pronto
   private readonly storageReady = signal(false);
 
+  // função para calcular a porcentagem de progresso com base no total de tarefas e no total de tarefas concluídas
+  protected readonly progressPercentage = computed(() => {
+    const total = this.totalTasks();
+    const completed = this.completedTasks();
 
+    // calculando a porcentagem de progresso
+    return total === 0 ? 0 : (completed / total) * 100;
+  });
 
 }
