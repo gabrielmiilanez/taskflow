@@ -3,9 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { TaskItem } from './components/task-item/task-item';
 import { TaskForm } from './components/task-form/task-form';
+import { TaskFilter } from './components/task-filter/task-filter';
+
 
 @Component({
-  imports: [RouterOutlet, TaskItem, TaskForm],
+  imports: [RouterOutlet, TaskItem, TaskForm, TaskFilter],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

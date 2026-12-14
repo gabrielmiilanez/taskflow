@@ -50,32 +50,27 @@
       <!-- Lista de tarefas -->
 
       <!-- botões de filtros de tarefas -->
-      <div class="filters">
-        <button (click)="filter.set('all')" [class.active]="filter() === 'all'">Todas</button>
-        <button (click)="filter.set('pending')" [class.active]="filter() === 'pending'">
-          Pendentes
-        </button>
-        <button (click)="filter.set('completed')" [class.active]="filter() === 'completed'">
-          Concluídas
-        </button>
-      </div>
+      <app-task-filter
+        [selectedFilter]="filter() === 'pending' ? 'pending' : (filter() === 'completed' ? 'completed' : 'all')"
+        (filterChanged)="filter.set($event === 'pending' ? 'pending' : ($event === 'completed' ? 'completed' : 'all'))"
+      />
 
       <!-- tarefas filtradas -->
       @if (filteredTasks().length > 0) {
-  <div class="task-list">
-    @for (task of filteredTasks(); track $index) {
-      <app-task-item
-        [task]="task"
-        (toggle)="toggleTaskCompletion($index)"
-        (remove)="removeTask($index)"
-      />
-    }
-  </div>
-} @else if (tasks().length === 0) {
-  <p class="empty-state">Nenhuma tarefa encontrada. Que tal começar?</p>
-} @else {
-  <p class="empty-state">Nenhuma tarefa encontrada para o filtro selecionado.</p>
-}
+        <div class="task-list">
+          @for (task of filteredTasks(); track $index) {
+            <app-task-item
+              [task]="task"
+              (toggle)="toggleTaskCompletion($index)"
+              (remove)="removeTask($index)"
+            />
+          }
+        </div>
+      } @else if (tasks().length === 0) {
+        <p class="empty-state">Nenhuma tarefa encontrada. Que tal começar?</p>
+      } @else {
+        <p class="empty-state">Nenhuma tarefa encontrada para o filtro selecionado.</p>
+      }
     </section>
   </section>
 </main>

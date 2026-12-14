@@ -1,0 +1,22 @@
+<div class="filters">
+  <button
+    [class.active]="selectedFilter() === 'all'"
+    (click)="changeFilter('all')"
+  >
+    Todas
+  </button>
+
+  <button
+    [class.active]="selectedFilter() === 'pending'"
+    (click)="changeFilter('pending')"
+  >
+    Pendentes
+  </button>
+
+  <button
+    [class.active]="selectedFilter() === 'completed'"
+    (click)="changeFilter('completed')"
+  >
+    Concluídas
+  </button>
+</div>
