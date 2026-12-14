@@ -1,0 +1,5 @@
+<form (submit)="$event.preventDefault(); onSubmit(taskInput.value); taskInput.value = ''">
+  <input #taskInput type="text" placeholder="Digite uma nova tarefa..." aria-label="Nova tarefa" />
+
+  <button type="submit">Adicionar tarefa</button>
+</form>

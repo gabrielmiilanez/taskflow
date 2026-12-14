@@ -2,9 +2,10 @@ import { Component, computed, signal, afterNextRender, effect, inject, PLATFORM_
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import { TaskItem } from './components/task-item/task-item';
+import { TaskForm } from './components/task-form/task-form';
 
 @Component({
-  imports: [RouterOutlet, TaskItem],
+  imports: [RouterOutlet, TaskItem, TaskForm],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -61,17 +62,16 @@ export class App {
     this.title.set('Taskflow | Minhas Tarefas');
   }
 
-  // definindo valor de nova tarefa como uma string vazia
-  protected readonly newTask = signal('');
-
   //função para adicionar uma nova tarefa ao array de tarefas
-  protected addTask(): void {
-    const task = this.newTask().trim();
+  protected addTask(title: string): void {
+    const task = title.trim();
 
     if (!task) return;
 
-    this.tasks.update((currentTasks) => [...currentTasks, { title: task, completed: false }]);
-    this.newTask.set('');
+    this.tasks.update((currentTasks) => [
+      ...currentTasks,
+      { title: task, completed: false },
+    ]);
   }
 
   // função para remover uma tarefa do array de tarefas

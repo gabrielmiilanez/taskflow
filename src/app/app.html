@@ -44,15 +44,7 @@
       <h2>Minhas tarefas</h2>
 
       <div>
-        <!-- Input para digitar a nova tarefa -->
-        <input
-          type="text"
-          placeholder="Digite uma nova tarefa..."
-          [value]="newTask()"
-          (input)="newTask.set($any($event.target).value)"
-        />
-
-        <button (click)="addTask()">Adicionar tarefa</button>
+        <app-task-form (taskCreated)="addTask($event)" />
       </div>
 
       <!-- Lista de tarefas -->
